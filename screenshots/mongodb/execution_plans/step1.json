@@ -1,0 +1,11 @@
+[
+  {
+    "command": "{find=books, filter={category=Programming, published_year={$gte=2020}}, $db=bookstore}",
+    "executionStats": "{executionSuccess=true, nReturned=2, executionTimeMillis=0, totalKeysExamined=0, totalDocsExamined=33, executionStages={stage=COLLSCAN, filter={$and=[{category={$eq=Programming}}, {published_year={$gte=2020}}]}, nReturned=2, executionTimeMillisEstimate=0, works=34, advanced=2, needTime=31, needYield=0, saveState=0, restoreState=0, isEOF=1, direction=forward, docsExamined=33}}",
+    "explainVersion": "1",
+    "ok": 1,
+    "queryPlanner": "{namespace=bookstore.books, indexFilterSet=false, parsedQuery={$and=[{category={$eq=Programming}}, {published_year={$gte=2020}}]}, queryHash=FD1D2CA5, planCacheKey=FD1D2CA5, optimizationTimeMillis=0, maxIndexedOrSolutionsReached=false, maxIndexedAndSolutionsReached=false, maxScansToExplodeReached=false, winningPlan={stage=COLLSCAN, filter={$and=[{category={$eq=Programming}}, {published_year={$gte=2020}}]}, direction=forward}, rejectedPlans=[]}",
+    "serverInfo": "{host=C12989, port=27017, version=7.0.23, gitVersion=78d6d71385be23831b5971993af60bcafed785bc}",
+    "serverParameters": "{internalQueryFacetBufferSizeBytes=104857600, internalQueryFacetMaxOutputDocSizeBytes=104857600, internalLookupStageIntermediateDocumentMaxSizeBytes=104857600, internalDocumentSourceGroupMaxMemoryBytes=104857600, internalQueryMaxBlockingSortMemoryUsageBytes=104857600, internalQueryProhibitBlockingMergeOnMongoS=0, internalQueryMaxAddToSetBytes=104857600, internalDocumentSourceSetWindowFieldsMaxMemoryBytes=104857600, internalQueryFrameworkControl=forceClassicEngine}"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "command": "{find=books, filter={category=Programming, published_year={$gte=2020}}, $db=bookstore}",
+    "executionStats": "{executionSuccess=true, nReturned=2, executionTimeMillis=4, totalKeysExamined=2, totalDocsExamined=2, executionStages={stage=FETCH, nReturned=2, executionTimeMillisEstimate=4, works=3, advanced=2, needTime=0, needYield=0, saveState=0, restoreState=0, isEOF=1, docsExamined=2, alreadyHasObj=0, inputStage={stage=IXSCAN, nReturned=2, executionTimeMillisEstimate=4, works=3, advanced=2, needTime=0, needYield=0, saveState=0, restoreState=0, isEOF=1, keyPattern={category=1, published_year=1}, indexName=category_1_published_year_1, isMultiKey=false, multiKeyPaths={category=[], published_year=[]}, isUnique=false, isSparse=false, isPartial=false, indexVersion=2, direction=forward, indexBounds={category=[[\"Programming\", \"Programming\"]], published_year=[[2020, inf.0]]}, keysExamined=2, seeks=1, dupsTested=0, dupsDropped=0}}}",
+    "explainVersion": "1",
+    "ok": 1,
+    "queryPlanner": "{namespace=bookstore.books, indexFilterSet=false, parsedQuery={$and=[{category={$eq=Programming}}, {published_year={$gte=2020}}]}, queryHash=FD1D2CA5, planCacheKey=07DBF257, optimizationTimeMillis=2, maxIndexedOrSolutionsReached=false, maxIndexedAndSolutionsReached=false, maxScansToExplodeReached=false, winningPlan={stage=FETCH, inputStage={stage=IXSCAN, keyPattern={category=1, published_year=1}, indexName=category_1_published_year_1, isMultiKey=false, multiKeyPaths={category=[], published_year=[]}, isUnique=false, isSparse=false, isPartial=false, indexVersion=2, direction=forward, indexBounds={category=[[\"Programming\", \"Programming\"]], published_year=[[2020, inf.0]]}}}, rejectedPlans=[]}",
+    "serverInfo": "{host=C12989, port=27017, version=7.0.23, gitVersion=78d6d71385be23831b5971993af60bcafed785bc}",
+    "serverParameters": "{internalQueryFacetBufferSizeBytes=104857600, internalQueryFacetMaxOutputDocSizeBytes=104857600, internalLookupStageIntermediateDocumentMaxSizeBytes=104857600, internalDocumentSourceGroupMaxMemoryBytes=104857600, internalQueryMaxBlockingSortMemoryUsageBytes=104857600, internalQueryProhibitBlockingMergeOnMongoS=0, internalQueryMaxAddToSetBytes=104857600, internalDocumentSourceSetWindowFieldsMaxMemoryBytes=104857600, internalQueryFrameworkControl=forceClassicEngine}"
+  }
+]
