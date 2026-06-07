@@ -1,0 +1,102 @@
+Task 1. String Operations
+
+1. Store using Strings:
+SET product:1:name "Very beautiful tablet"
+SET product:1:price "7676776.99"
+SET product:1:category "Gadgets"
+
+2. Retrieve all values:
+1) One by one:
+GET product:1:name -> "Very beautiful tablet"
+GET product:1:price -> "7676776.99"
+GET product:1:category -> "Gadgets"
+
+2) All at once: MGET product:1:name product:1:price product:1:category -> "Very beautiful tablet", "7676776.99", "Gadgets"
+
+
+Task 2. Hash Operations
+1. Create a product hash: HSET product:2 name "Splendid laptop" price "55555555.99999"  category "Gadgets" in-stock "true"
+2. Retrieve all fields: HGETALL product:2 -> keys with values
+3. Retrieve individual fields:
+HGET product:2 name -> "Splendid laptop"
+HGET product:2 price -> "55555555.99999"
+HGET product:2 category -> "Gadgets"
+HGET product:2 in-stock -> "true"
+4. Retrieve all fields at once: HMGET product:2 name price category in-stock -> "Splendid laptop", "55555555.99999", "Gadgets", "true"
+5. Get all field names only: HKEYS product:2 -> name, price, category, in-stock
+6. Get all values only: HVALS product:2 -> "Splendid laptop", "55555555.99999", "Gadgets", "true"
+
+Task 3. List Operations
+
+1. Add at least 10 order IDs:
+LPUSH recent_orders "10"
+LPUSH recent_orders "11"
+LPUSH recent_orders "12"
+LPUSH recent_orders "13"
+LPUSH recent_orders "14"
+LPUSH recent_orders "15"
+LPUSH recent_orders "16"
+LPUSH recent_orders "17"
+LPUSH recent_orders "18"
+LPUSH recent_orders "19"
+LPUSH recent_orders "20"
+2. Display all orders: LRANGE recent_orders 0 -1
+3. Display the latest 3 orders: LRANGE recent_orders 0 2 -> 18, 19, 20
+4. Check list size: LLEN recent_orders -> 11
+
+
+Task 4. Set Operations
+
+1. Add tags: SADD product_tags "electronics" "wireless" "portable" "bluetooth" "audio" "sale" "new-arrival" "featured" "splendid"
+2. Demonstrate duplicate prevention:
+* attempting to add already existing tag: SADD product_tags "wireless" -> value 0 as output
+* attempting to add non-existing tag: SADD product_tags "food" -> value 1 as output
+* check all the added tags: SMEMBERS product_tags -> 10 in total, no duplicates detected
+3. Demonstrate membership check using SISMEMBER:
+* existing tag: SISMEMBER product_tags "food" -> true
+* non-existing tag: SISMEMBER product_tags "sth very starange" -> false
+4. Count total number of tags: SCARD product_tags -> 10
+
+Task 5. Expiration (TTL)
+
+Option 1:
+SET featured_product "The best product in your life ever!!!!!!!!!"
+EXPIRE featured_product 60
+TTL featured_product  -> shows the remaining living time, it becomes with "-" sign when expired
+GET featured_product -> shows null when expired
+
+Option 2:
+SET featured_product "The best product in your life ever!!!!!!!!!" EX 60
+EXISTS featured_product -> true: exists, false: does not exist
+TTL featured_product
+
+Task 6. Cache Simulation
+
+1. Set cache: SET cache:product:1001 "{\"id\": 1001, \"name\": \"Sth fantastic\", \"price\": 4444.99, \"category\": \"Toys\", \"in-stock\": true, \"rating\": 3.7, \"description\": \"Buy right now!\"}" EX 120
+2. Retrieve it: GET cache:product:1001 -> "{\"id\": 1001, \"name\": \"Sth fantastic\", \"price\": 4444.99, \"category\": \"Toys\", \"in-stock\": true, \"rating\": 3.7, \"description\": \"Buy right now!\"}"
+3. Check ttl: TTL cache:product:1001
+4. Verify existence while ttl is okay: EXISTS cache:product:1001 -> 1
+5. Check ttl after the time has passed: TTL cache:product:1001
+6. Retrieve when ttl has expired: GET cache:product:1001 -> null
+
+Why caching improves application performance?
+It's faster -> the key reason.
+Redis lives in memory and reading from RAM is definitely much faster than from the hard drive.
+Redis just looks up a key and that's it, no complex traversal.
+There is no repeated work: if 100 users request the same product, then it's only 1 db query with 99 cache hits, instead of 100 db queries.
+However, each cache has its ttl.
+
+
+Bonus
+
+1. Create a leaderboard using a Sorted Set (use sales count as score) and store at least 5 products:
+ZADD sales_leaderboard 1555 "Headphones"
+ZADD sales_leaderboard 987  "Keyboard"
+ZADD sales_leaderboard 2341 "TV"
+ZADD sales_leaderboard 743  "USB"
+ZADD sales_leaderboard 3105 "AirPods Pro"
+ZADD sales_leaderboard 1876 "Mouse"
+ZADD sales_leaderboard 412  "Webcam"
+2. Display ranking from highest to lowest: ZREVRANGE sales_leaderboard 0 -1 WITHSCORES
+3. Top 3: ZREVRANGE sales_leaderboard 0 2 WITHSCORES
+4. Display the top-selling product: ZREVRANGE sales_leaderboard 0 0 WITHSCORES
